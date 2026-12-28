@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Dataset files
+data/images/
+data/*.csv
+data/*.txt
+data/*.tar.gz
+
+# Model weights
+models/*.pth
+models/*.pt
+models/*.ckpt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

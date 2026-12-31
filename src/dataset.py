@@ -80,11 +80,10 @@ def load_metadata(csv_path):
 
 from PIL import Image
 from torch.utils.data import Dataset
-
-
+   
 class ChestXrayDataset(Dataset):
     """
-    PyTorch Dataset for NIH ChestX-ray14.
+    PyTorch Dataset supporting local and Kaggle NIH image folders.
     """
 
     def __init__(self, dataframe, image_dir, transform=None):
@@ -92,13 +91,45 @@ class ChestXrayDataset(Dataset):
         self.image_dir = Path(image_dir)
         self.transform = transform
 
+        self.image_paths = {}
+
+        # Find Kaggle's nested image folders.
+        kaggle_folders = sorted(
+            self.image_dir.glob("images_*/images")
+        )
+
+        if kaggle_folders:
+            for folder in kaggle_folders:
+                for image_path in folder.glob("*.png"):
+                    self.image_paths[image_path.name] = image_path
+
+        else:
+            # Support a normal local image directory.
+            for image_path in self.image_dir.glob("*.png"):
+                self.image_paths[image_path.name] = image_path
+
+        if not self.image_paths:
+            raise FileNotFoundError(
+                f"No PNG images found under {self.image_dir}"
+            )
+
+        print(
+            f"Image index created: {len(self.image_paths):,} images"
+        )
+
     def __len__(self):
         return len(self.dataframe)
 
     def __getitem__(self, index):
         row = self.dataframe.iloc[index]
+        filename = row["Image Index"]
 
-        image_path = self.image_dir / row["Image Index"]
+        if filename not in self.image_paths:
+            raise FileNotFoundError(
+                f"Image not found: {filename}"
+            )
+
+        image_path = self.image_paths[filename]
 
         image = Image.open(image_path).convert("RGB")
 

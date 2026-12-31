@@ -15,7 +15,7 @@ data/*.tar.gz
 models/*.pth
 models/*.pt
 models/*.ckpt
-
+models/*.pth
 # Jupyter
 .ipynb_checkpoints/
 

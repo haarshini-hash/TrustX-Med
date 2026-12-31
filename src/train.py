@@ -29,8 +29,31 @@ from src.dataset import (
 )
 from src.model import build_model
 
-METADATA_DIR = PROJECT_DIR / "data" / "metadata"
-IMAGE_DIR = PROJECT_DIR / "data" / "images" / "images"
+# --------------------------------------------------
+# DATASET PATHS: LOCAL OR KAGGLE
+# --------------------------------------------------
+
+KAGGLE_DATASET_DIR = Path(
+    "/kaggle/input/datasets/nih-chest-xrays/data"
+)
+
+if KAGGLE_DATASET_DIR.exists():
+    print("Kaggle dataset detected.")
+
+    DATASET_DIR = KAGGLE_DATASET_DIR
+    CSV_PATH = DATASET_DIR / "Data_Entry_2017.csv"
+    TRAIN_VAL_PATH = DATASET_DIR / "train_val_list.txt"
+    TEST_PATH = DATASET_DIR / "test_list.txt"
+    IMAGE_DIR = DATASET_DIR
+
+else:
+    print("Using local dataset.")
+
+    METADATA_DIR = PROJECT_DIR / "data" / "metadata"
+    CSV_PATH = METADATA_DIR / "Data_Entry_2017_v2020.csv"
+    TRAIN_VAL_PATH = METADATA_DIR / "train_val_list.txt"
+    TEST_PATH = METADATA_DIR / "test_list.txt"
+    IMAGE_DIR = PROJECT_DIR / "data" / "images" / "images"
 
 MODEL_DIR = PROJECT_DIR / "models"
 RESULT_DIR = PROJECT_DIR / "results" / "metrics"
